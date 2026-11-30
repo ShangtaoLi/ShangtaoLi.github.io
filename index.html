@@ -372,7 +372,8 @@
       }
 
       .publication video,
-      .project-item img {
+      .project-item img,
+      .project-item video {
         display: block;
         width: calc(120px * 16 / 9);
         max-width: 100%;
@@ -687,7 +688,8 @@
         }
 
         .publication > video,
-        .project-item > img {
+        .project-item > img,
+        .project-item > video {
           align-self: end;
         }
 
@@ -763,7 +765,8 @@
         }
 
         .publication video,
-        .project-item img {
+        .project-item img,
+        .project-item video {
           width: 100%;
           height: auto;
         }
@@ -845,9 +848,10 @@
         <h2 id="about-title" class="section-title">About</h2>
         <div class="about-copy">
           <p>
-            My research focuses on developing robot learning systems that adapt to new tasks and improve through
-            interaction with the physical world. I am interested in how learning from diverse experience and predicting
-            action outcomes can support long-horizon decision-making and policy improvement.
+            My research focuses on developing robot learning systems that acquire manipulation skills through interaction
+            with the physical world and adapt to new tasks, environments, and embodiments. I am interested in reinforcement
+            learning and agentic robotics, particularly how memory can support the reuse and sharing of experience for
+            complex manipulation on humanoids and dexterous hands.
           </p>
         </div>
       </section>
@@ -866,8 +870,8 @@
 
           <div class="publications">
           <article class="publication selected publication-highlight">
-            <video autoplay loop muted playsinline preload="metadata" poster="project/egox/publication-poster.jpg?v=3" aria-label="EgoX cross-embodiment manipulation demonstration">
-              <source src="project/egox/publication.mp4?v=3" type="video/mp4">
+            <video autoplay loop muted playsinline preload="metadata" poster="project/egox/poster.jpg?v=4" aria-label="EgoX cross-embodiment manipulation demonstration">
+              <source src="project/egox/video.mp4?v=7" type="video/mp4">
             </video>
             <div class="publication-copy">
               <h3>
@@ -1104,6 +1108,22 @@
               </details>
             </div>
           </article>
+          <article class="project-item">
+            <video autoplay loop muted playsinline preload="metadata" poster="project/underwater_rov/poster.jpg?v=4" aria-label="Design animation of an underwater remotely operated vehicle">
+              <source src="project/underwater_rov/video.mp4?v=4" type="video/mp4">
+            </video>
+            <div>
+              <h3>Underwater Remotely Operated Vehicle</h3>
+              <p class="eyebrow">MATE ROV 2023 · China Regional Champion · Team Leader</p>
+              <details class="project-details">
+                <summary>Details</summary>
+                <p>
+                  Developed the mechanical design of an underwater remotely operated vehicle and served as team leader.
+                  Our team won the 2023 MATE ROV China Regional Competition.
+                </p>
+              </details>
+            </div>
+          </article>
         </div>
       </section>
 
@@ -1193,7 +1213,7 @@
           document.querySelectorAll(".section-divider, footer").forEach((section) => {
             const previous = section.previousElementSibling;
             const content = [...previous.querySelectorAll(
-              ".about-copy p, .publication > video, .project-item > img, .education-item img, .education-item h3, .education-item p, .education-item time" +
+              ".about-copy p, .publication > video, .project-item > img, .project-item > video, .education-item img, .education-item h3, .education-item p, .education-item time" +
               (mobile.matches ? ", .publication-copy, .project-item > div" : "")
             )].filter((element) => element.offsetHeight > 0);
             if (!content.length) return;
